@@ -1,0 +1,21 @@
+#!/bin/bash
+
+echo "🚀 Запуск FastAPI сервера Galeries v3.2.8..."
+
+if [ ! -f .env ]; then
+    echo "❌ Файл .env не найден!"
+    echo "Запустите сначала SETUP.sh из корня проекта"
+    exit 1
+fi
+
+if [ -d "venv" ]; then
+    echo "🔧 Активация виртуального окружения..."
+    source venv/bin/activate
+else
+    echo "❌ Виртуальное окружение не найдено!"
+    echo "Запустите сначала SETUP.sh из корня проекта"
+    exit 1
+fi
+
+echo "▶️  Запуск сервера на http://23.88.61.20:8001..."
+python main.py
